@@ -1,5 +1,6 @@
 "use client"
 import { useState, useEffect, useCallback } from 'react';
+import DOMPurify from 'dompurify';
 import { Lock, FileText, ArrowRight, BookOpen, Clock, Loader2, Search, ShieldCheck, X, Sparkles, Library, CheckCircle2 } from 'lucide-react';
 import { getPurchasePayload, aptos, normalizeAddress, WRITEPAY_MODULE, wrapSignAndSubmit, fetchUserProfile, UserProfile, fetchFollowedAuthors, getFollowPayload } from '@/lib/aptos';
 import { fetchFromShelby } from '@/lib/shelby';
@@ -328,7 +329,7 @@ export default function ReaderView() {
         <div className="prose prose-lg prose-invert max-w-none break-words prose-headings:font-extrabold prose-headings:-tracking-tight prose-a:text-blue-400 prose-img:rounded-2xl">
           {/* Auto-detect: if content has HTML tags, render as HTML; otherwise render as Markdown for legacy articles */}
           {/<[a-z][\s\S]*>/i.test(unlockedContent) ? (
-            <div dangerouslySetInnerHTML={{ __html: unlockedContent }} />
+            <div dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(unlockedContent) }} />
           ) : (
             <ReactMarkdown>{unlockedContent}</ReactMarkdown>
           )}
