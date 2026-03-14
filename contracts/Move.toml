@@ -1,0 +1,11 @@
+[package]
+name = "WritePay"
+version = "0.1.0"
+
+[addresses]
+WritePay = "0xa1429c9ed649c312aac2b32ebe3389567f4006da2e5b6aa2a240f38fcac2133d"
+
+[dependencies.AptosFramework]
+git = "https://github.com/aptos-labs/aptos-core.git"
+rev = "main"
+subdir = "aptos-move/framework/aptos-framework"
